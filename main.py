@@ -62,6 +62,20 @@ def mover():
     elif cabeza.direction == "right":
         cabeza.setx(cabeza.xcor() + 20)
 
+# Funcion para reiniciar la partida
+def reiniciar():
+    global puntos
+    cabeza.goto(0, 0)
+    cabeza.direction = "stop"
+    comida.goto(0, 100)
+    for segmento in cuerpo:
+        segmento.goto(1000, 1000)
+        segmento.hideturtle()
+    cuerpo.clear()
+    puntos = 0
+    marcador.clear()
+    marcador.write("Puntos: 0", align="center", font=("Arial", 18, "normal"))
+
 # Controles del teclado
 ventana.listen()
 ventana.onkeypress(arriba, "Up")
@@ -106,12 +120,12 @@ while jugando:
     # Comprobar choque con las paredes
     if (cabeza.xcor() > 290 or cabeza.xcor() < -290 or
             cabeza.ycor() > 290 or cabeza.ycor() < -290):
-        jugando = False
+        reiniciar()
 
     # Comprobar choque con el propio cuerpo
     for segmento in cuerpo:
         if segmento.distance(cabeza) < 10:
-            jugando = False
+            reiniciar()
 
     ventana.update()
     time.sleep(0.10)

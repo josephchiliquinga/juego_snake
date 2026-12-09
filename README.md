@@ -43,7 +43,7 @@ Juego clasico Snake desarrollado en Python con la biblioteca turtle. La serpient
 
 ## Estructura
 - `main.py`: codigo principal del juego.
-- `diagramas/`: diagramas de flujo en RAPTOR (principal, reiniciar y mover) y diagramas de casos de uso y de arquitectura.
+- `Diagramas Snake/`: diagramas de flujo en RAPTOR (`1Inicio Snake.rap`, `2Movimiento Serpiente.rap`, `3Colisiones Snake.rap`, `4Puntuacion Snake.rap`) y diagramas de casos de uso (`casos_de_uso.png`), de flujo (`diagrama_de_flujo.png`) y de arquitectura (`arquitectura_mvc.png`).
 
 ## Estructuras de programacion usadas
 - Variables: puntaje y direccion.

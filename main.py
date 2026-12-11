@@ -26,6 +26,10 @@ comida.goto(0, 100)
 # Cuerpo de la serpiente
 cuerpo = []
 
+# Datos para el reto matematico
+numeros = (2, 3, 4, 5, 6, 7, 8, 9)
+operaciones = {"+": "suma", "-": "resta", "x": "multiplicacion"}
+
 # Puntuacion
 puntos = 0
 marcador = turtle.Turtle()
@@ -76,6 +80,44 @@ def reiniciar():
     marcador.clear()
     marcador.write("Puntos: 0", align="center", font=("Arial", 18, "normal"))
 
+# Funcion que hace una operacion con numeros de la tupla
+def reto_matematico():
+    a = random.choice(numeros)
+    b = random.choice(numeros)
+    simbolo = random.choice(list(operaciones))
+
+    if simbolo == "-" and a < b:
+        a, b = b, a
+
+    if simbolo == "+":
+        resultado = a + b
+    elif simbolo == "-":
+        resultado = a - b
+    else:
+        resultado = a * b
+
+    respuesta = ventana.numinput(
+        "Reto de " + operaciones[simbolo],
+        "Para sobrevivir resuelve: " + str(a) + " " + simbolo + " " + str(b) + " = ?")
+    ventana.listen()
+    return respuesta == resultado
+
+# Funcion para seguir jugando con los puntos acumulados
+def revivir():
+    cabeza.goto(0, 0)
+    cabeza.direction = "stop"
+    for segmento in cuerpo:
+        segmento.goto(1000, 1000)
+        segmento.hideturtle()
+    cuerpo.clear()
+
+# Funcion que se llama al chocar
+def morir():
+    if reto_matematico():
+        revivir()
+    else:
+        reiniciar()
+
 # Controles del teclado
 ventana.listen()
 ventana.onkeypress(arriba, "Up")
@@ -120,12 +162,12 @@ while jugando:
     # Comprobar choque con las paredes
     if (cabeza.xcor() > 290 or cabeza.xcor() < -290 or
             cabeza.ycor() > 290 or cabeza.ycor() < -290):
-        reiniciar()
+        morir()
 
     # Comprobar choque con el propio cuerpo
     for segmento in cuerpo:
         if segmento.distance(cabeza) < 10:
-            reiniciar()
+            morir()
 
     ventana.update()
     time.sleep(0.10)

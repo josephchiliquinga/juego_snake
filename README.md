@@ -13,10 +13,10 @@ Proyecto Integrador: El impacto de las nuevas tecnologias en la sociedad. Desarr
 - Fecha: 8 de diciembre de 2026
 
 ## Objetivo del sistema
-Desarrollar un Juego de la Serpiente funcional en Python que integre los contenidos de las cuatro unidades de Logica de Programacion (variables, diagramas de flujo, condicionales, bucles, listas y funciones) y permita reflexionar sobre el impacto de la tecnologia en el aprendizaje.
+Desarrollar un Juego de la Serpiente funcional en Python que integre los contenidos de las cuatro unidades de Logica de Programacion (variables, diagramas de flujo, condicionales, bucles, listas, tuplas, diccionarios y funciones) y permita reflexionar sobre el impacto de la tecnologia en el aprendizaje. Ademas, el juego sirve para practicar matematicas basicas: al chocar, el jugador debe resolver una operacion para sobrevivir.
 
 ## Descripcion
-Juego clasico Snake desarrollado en Python con la biblioteca turtle. La serpiente avanza por la pantalla, come la comida para crecer y sumar puntos, y la partida termina si choca con una pared o con su propio cuerpo.
+Juego clasico Snake desarrollado en Python con la biblioteca turtle. La serpiente avanza por la pantalla, come la comida para crecer y sumar puntos, y al chocar con una pared o con su propio cuerpo aparece un reto matematico (una suma, resta o multiplicacion con numeros de una tupla). Si el jugador responde bien, sobrevive y sigue con sus puntos; si falla, la partida se reinicia.
 
 ## Requisitos
 - Python 3 instalado.
@@ -32,6 +32,7 @@ Juego clasico Snake desarrollado en Python con la biblioteca turtle. La serpient
 - Flecha abajo: mover hacia abajo.
 - Flecha izquierda: mover hacia la izquierda.
 - Flecha derecha: mover hacia la derecha.
+- Al aparecer el reto matematico: escribir la respuesta en la ventana y presionar OK.
 
 ## Funcionalidades
 - Movimiento de la serpiente.
@@ -39,7 +40,9 @@ Juego clasico Snake desarrollado en Python con la biblioteca turtle. La serpient
 - Crecimiento de la serpiente.
 - Sistema de puntuacion.
 - Deteccion de colisiones con paredes y cuerpo.
-- Reinicio de la partida.
+- Reto matematico al chocar (suma, resta y multiplicacion).
+- Supervivencia al responder bien, conservando los puntos.
+- Reinicio de la partida al responder mal.
 
 ## Estructura
 - `main.py`: codigo principal del juego.
@@ -50,6 +53,8 @@ Juego clasico Snake desarrollado en Python con la biblioteca turtle. La serpient
 - Condicionales (`if`, `elif`): teclas, comida y choques.
 - Bucle `while`: repite el movimiento y la revision del juego.
 - Lista y `for`: cuerpo de la serpiente.
-- Funciones: `mover()` y `reiniciar()`.
+- Tupla: `numeros`, los numeros que se usan en las operaciones del reto.
+- Diccionario: `operaciones`, que relaciona cada simbolo (+, -, x) con su nombre.
+- Funciones: `mover()`, `reiniciar()`, `reto_matematico()`, `revivir()` y `morir()`.
 
 Proyecto academico introductorio de logica de programacion.

@@ -51,7 +51,7 @@ Juego clasico Snake desarrollado en Python con la biblioteca turtle. La serpient
 - `Diagramas Snake/`: diagramas de flujo en RAPTOR (`1Inicio Snake.rap`, `2Movimiento Serpiente.rap`, `3Colisiones Snake.rap`, `4Puntuacion Snake.rap`) y diagramas de casos de uso (`casos_de_uso.png`), de flujo (`diagrama_de_flujo.png`) y de arquitectura (`arquitectura_mvc.png`).
 - `Anexos/`: documentos complementarios del Proyecto Integrador:
   - `Presentación Proyecto Integrador.pptx`: presentación del proyecto.
-  - Documento de Word del Proyecto Integrador de Joseph Chiliquinga.
+  - `Proyecto Integrador Joseph Chiliquinga.pdf`: documento del Proyecto Integrador.
 
 ## Estructuras de programacion usadas
 - Variables: puntaje y direccion.
